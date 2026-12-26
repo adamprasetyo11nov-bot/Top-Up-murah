@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRE STORE - Top Up Game Murah</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0d0d0d;color:#fff;padding-bottom:50px}
+.header{background:linear-gradient(90deg,#00ff88,#00bfff);color:#000;text-align:center;padding:25px 10px 15px;border-radius:0 0 20px 20px}
+.logo-text{width:140px;height:140px;background:#111;border-radius:50%;border:4px solid #fff;margin:auto;display:flex;align-items:center;justify-content:center;flex-direction:column;box-shadow:0 0 20px rgba(0,0,0,0.4)}
+.logo-text b{font-size:28px;color:#00ff88}
+.logo-text span{font-size:12px;color:#fff;letter-spacing:2px}
+.header h1{font-size:28px;margin-top:10px}
+.tabs{display:flex;gap:10px;margin:20px 10px}
+.tab-btn{flex:1;padding:12px;border:0;border-radius:12px;background:#222;color:#fff;font-weight:bold;cursor:pointer}
+.tab-btn.active{background:#00ff88;color:#000}
+.container{padding:0 15px;max-width:600px;margin:auto}
+label{display:block;margin:15px 0 5px;font-weight:bold}
+input{width:100%;padding:12px;border-radius:10px;border:0;background:#222;color:#fff;outline:none}
+.section-title{margin:20px 0 10px;color:#00ff88}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.item{background:#1e1e1e;border:2px solid #333;border-radius:12px;padding:12px;text-align:center;cursor:pointer}
+.item.selected{border-color:#00ff88;background:#1a2e22}
+.item b{display:block}
+.item span{color:#00ff88;font-weight:bold}
+.pay-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.pay{background:#1e1e1e;border:2px solid #333;border-radius:10px;padding:10px;text-align:center;cursor:pointer}
+.pay.selected{border-color:#00bfff;background:#16222e}
+.buy-btn{width:100%;background:#00ff88;border:0;padding:15px;border-radius:12px;font-weight:bold;font-size:16px;margin-top:25px;cursor:pointer}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div class="header">
+<div class="logo-text"><b>BRE 🎮</b><span>STORE</span></div>
+<h1>BRE STORE 🔥</h1>
+<p>Top Up Murah - Proses 1 Menit - 100% Aman</p>
+</div>
+
+<div class="tabs">
+<button class="tab-btn active" id="btn-ml">MOBILE LEGEND</button>
+<button class="tab-btn" id="btn-ff">FREE FIRE</button>
+<button class="tab-btn" id="btn-rb">ROBLOX</button>
+</div>
+
+<div class="container">
+<label id="label-id">ID Mobile Legends :</label>
+<input id="user-id" placeholder="Contoh: 12345678 (1234)">
+<input id="server-id" placeholder="Server ID (Contoh: 1234)" style="margin-top:8px">
+<div class="section-title">Pilih Nominal :</div>
+<div class="grid" id="list-produk"></div>
+<div class="section-title">Metode Pembayaran :</div>
+<div class="pay-grid" id="list-pay">
+<div class="pay">DANA</div>
+<div class="pay">OVO</div>
+<div class="pay">GoPay</div>
+<div class="pay">QRIS</div>
+<div class="pay">Pulsa</div>
+<div class="pay">Bank</div>
+</div>
+<button class="buy-btn" id="btn-beli">BELI SEKARANG VIA WHATSAPP</button>
+<p style="text-align:center;color:#888;font-size:12px;margin-top:20px">© 2026 BRE STORE - WA: +62 831-1688-3190</p>
+</div>
+
+<script>
+var gameAktif = "ml";
+var produkTerpilih = "";
+var hargaTerpilih = "";
+var payTerpilih = "";
+var dataML = [["86 Diamond","Rp 20.000"],["172 Diamond","Rp 39.000"],["257 Diamond","Rp 58.000"],["344 Diamond","Rp 77.000"],["514 Diamond","Rp 115.000"],["706 Diamond","Rp 155.000"],["1.055 Diamond","Rp 230.000"],["Weekly Diamond Pass","Rp 28.000"]];
+var dataFF = [["70 Diamond","Rp 10.000"],["140 Diamond","Rp 19.000"],["355 Diamond","Rp 47.000"],["720 Diamond","Rp 93.000"],["1.450 Diamond","Rp 185.000"],["2.180 Diamond","Rp 275.000"],["Membership Mingguan","Rp 28.000"],["Membership Bulanan","Rp 85.000"]];
+var dataRB = [["80 Robux","Rp 18.000"],["400 Robux","Rp 75.000"],["800 Robux","Rp 145.000"],["1.700 Robux","Rp 295.000"],["4.500 Robux","Rp 750.000"],["10.000 Robux","Rp 1.450.000"]];
+function renderProduk(){
+  var list = dataML;
+  if(gameAktif=="ff") list = dataFF;
+  if(gameAktif=="rb") list = dataRB;
+  var box = document.getElementById("list-produk");
+  box.innerHTML = "";
+  for(var i=0;i<list.length;i++){
+    var nama = list[i][0];
+    var harga = list[i][1];
+    var div = document.createElement("div");
+    div.className = "item";
+    div.innerHTML = "<b>"+nama+"</b><span>"+harga+"</span>";
+    div.onclick = (function(n,h,el){ return function(){ var all = document.querySelectorAll(".item"); for(var k=0;k<all.length;k++){ all[k].classList.remove("selected"); } el.classList.add("selected"); produkTerpilih = n; hargaTerpilih = h; }; })(nama,harga,div);
+    box.appendChild(div);
+  }
+}
+function gantiGame(g){
+  gameAktif = g; produkTerpilih = ""; hargaTerpilih = "";
+  document.getElementById("btn-ml").className = "tab-btn";
+  document.getElementById("btn-ff").className = "tab-btn";
+  document.getElementById("btn-rb").className = "tab-btn";
+  if(g=="ml"){ document.getElementById("btn-ml").className = "tab-btn active"; document.getElementById("label-id").innerHTML = "ID Mobile Legends :"; document.getElementById("user-id").placeholder = "Contoh: 12345678 (1234)"; document.getElementById("server-id").classList.remove("hidden"); }
+  if(g=="ff"){ document.getElementById("btn-ff").className = "tab-btn active"; document.getElementById("label-id").innerHTML = "ID Free Fire :"; document.getElementById("user-id").placeholder = "Contoh: 123456789"; document.getElementById("server-id").classList.add("hidden"); }
+  if(g=="rb"){ document.getElementById("btn-rb").className = "tab-btn active"; document.getElementById("label-id").innerHTML = "Username Roblox :"; document.getElementById("user-id").placeholder = "Contoh: username_roblox_lo"; document.getElementById("server-id").classList.add("hidden"); }
+  renderProduk();
+}
+document.getElementById("btn-ml").onclick = function(){ gantiGame("ml"); };
+document.getElementById("btn-ff").onclick = function(){ gantiGame("ff"); };
+document.getElementById("btn-rb").onclick = function(){ gantiGame("rb"); };
+var pays = document.querySelectorAll(".pay");
+for(var j=0;j<pays.length;j++){ pays[j].onclick = function(){ for(var k=0;k<pays.length;k++){ pays[k].classList.remove("selected"); } this.classList.add("selected"); payTerpilih = this.innerHTML; }; }
+document.getElementById("btn-beli").onclick = function(){
+  var id = document.getElementById("user-id").value;
+  var server = document.getElementById("server-id").value;
+  if(id==""){ alert("Isi dulu ID / Username lo bre!"); return; }
+  if(produkTerpilih==""){ alert("Pilih dulu nominalnya bre!"); return; }
+  if(payTerpilih==""){ alert("Pilih dulu pembayaran bre!"); return; }
+  var namaGame = "Mobile Legends";
+  if(gameAktif=="ff") namaGame = "Free Fire";
+  if(gameAktif=="rb") namaGame = "Roblox";
+  var wa = "6283116883190";
+  var teks = "Halo BRE STORE! Gw mau top up%0A%0AGame: "+namaGame+"%0AProduk: "+produkTerpilih+"%0AHarga: "+hargaTerpilih+"%0AID: "+id+"%0AServer: "+server+"%0ABayar via: "+payTerpilih;
+  window.open("https://wa.me/"+wa+"?text="+teks);
+};
+renderProduk();
+</script>
+</body>
+</html>
